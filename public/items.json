@@ -3,14 +3,14 @@
     {
       "id": "001",
       "name": "MacBook Air M3",
-      "image": "/images/item-dammy.webp",
-      "price": 164800,
-      "category": "ガジェット",
-      "description": "毎日使ってる相棒。軽くて持ち運びやすい。",
+      "image": "/images/item-01.png",
+      "price": 7700,
+      "category": "device",
+      "description": "お出かけするときに持ち運んでるカメラ。小さくてかわいい。",
       "status": "onsale",
       "code": "MS-001",
-      "color": "ミッドナイト",
-      "size": "13インチ"
+      "color": "gray",
+      "size": "58mm✕24.5mm"
     },
     {
       "id": "002",
