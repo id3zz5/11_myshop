@@ -28,7 +28,7 @@ export default function ItemCard({ item, favorites, cart }) {
       </div>
       <h3 className="item-card__name">{item.name}</h3>
       <p className="item-card__price">¥{item.price.toLocaleString()}</p>
-      <button
+      {/* <button
         type="button"
         className={
           favorites.has(item.id) ? "item-card__fav is-active" : "item-card__fav"
@@ -44,7 +44,7 @@ export default function ItemCard({ item, favorites, cart }) {
         disabled={item.status === "soldout"}
       >
         カートに入れる
-      </button>
+      </button> */}
 
     </Link>
   );

@@ -6,8 +6,8 @@
   --color-border: #e5e5e5;
   --color-header: #d9d9d9;
   --font-family: "Helvetica Neue", "Hiragino Sans", "Yu Gothic", sans-serif;
-  --max-width: 960px;
-  --card-radius: 4px;
+  --max-width: 1200px;
+  --card-radius: 25px;
 }
 
 * {
@@ -22,6 +22,10 @@ body {
   color: var(--color-text);
   font-family: var(--font-family);
   -webkit-font-smoothing: antialiased;
+
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: 0;
 }
 
 a {
@@ -60,7 +64,7 @@ img {
 
 .site-header {
   background: var(--color-header);
-  padding: 24px 16px 48px;
+  padding: 30px 0;
 }
 
 .site-header__inner {
@@ -79,7 +83,6 @@ img {
 .site-header__nav {
   display: flex;
   gap: 20px;
-  font-size: 14px;
 }
 
 .site-header__cart {
@@ -115,13 +118,13 @@ img {
   font-weight: bold;
 }
 
-.site-header__lead {
+/* .site-header__lead {
   max-width: var(--max-width);
   margin: 40px auto 0;
   text-align: center;
   font-size: 14px;
   color: #555;
-}
+} */
 
 /* ---------- Footer ---------- */
 
@@ -149,7 +152,6 @@ img {
   height: 32px;
   border-radius: 50%;
   border: 1px solid var(--color-border);
-  font-size: 14px;
   color: var(--color-text);
   transition: background 0.2s ease;
 }
@@ -160,7 +162,7 @@ img {
 
 .site-footer__copy {
   margin: 0;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--color-muted);
 }
 
@@ -179,7 +181,7 @@ img {
   padding: 0;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
+  gap: 40px 30px;
 }
 
 .home__more {
@@ -242,32 +244,36 @@ img {
   letter-spacing: 0.05em;
 }
 
+
+
 .item-card__name {
-  margin: 12px 0 4px;
-  font-size: 14px;
-  font-weight: normal;
+  margin: 15px 0 0 0;
+  font-size: 20px;
+  font-weight: bold;
   line-height: 1.4;
 }
 
 .item-card__price {
-  margin: 0;
-  font-size: 14px;
+  margin: 15px 0 0 0;
+  font-size: 20px;
   font-weight: bold;
 }
+
+
+
 
 /* ---------- ItemDetail ---------- */
 
 .item-detail {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 32px;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 40px;
   padding: 24px 0;
 }
 
 .item-detail__back {
   grid-column: 1 / -1;
   display: inline-block;
-  font-size: 14px;
   color: var(--color-muted);
 }
 
@@ -298,7 +304,7 @@ img {
   border-radius: 3px;
   background: var(--color-muted);
   color: #fff;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: bold;
   letter-spacing: 0.05em;
 }
@@ -311,7 +317,7 @@ img {
 
 .item-detail__category {
   margin: 0 0 8px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--color-muted);
   letter-spacing: 0.05em;
 }
@@ -330,7 +336,6 @@ img {
 
 .item-detail__description {
   margin: 0;
-  font-size: 14px;
   line-height: 1.7;
 }
 
@@ -338,7 +343,6 @@ img {
   margin: 24px 0 0;
   padding-top: 16px;
   border-top: 1px solid var(--color-border);
-  font-size: 14px;
 }
 
 .item-detail__spec {
@@ -361,6 +365,75 @@ img {
   text-align: center;
   padding: 40px 0;
   color: var(--color-muted);
+}
+
+
+
+/* 数量とお気に入りボタンを横並びにするコンテナ */
+.item-detail__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 50px;
+}
+
+/* 数量選択のスタイル */
+.item-detail__quantity {
+  display: flex;
+  align-items: center;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.item-detail__quantity-btn {
+
+  padding: 10px 30px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.item-detail__quantity-val {
+  padding: 10px 30px;
+  font-weight: bold;
+}
+
+/* 枠線つきお気に入りボタン */
+.item-detail__fav-btn {
+  padding: 10px 13px;
+  border: 1px solid #ccc;
+  border-radius: 50px;
+  color: #ccc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* アクティブ（お気に入り登録時）のスタイル */
+.item-detail__fav-btn.is-active {
+  border-color: #e53e3e;
+  color: #e53e3e;
+  background-color: #fff5f5;
+}
+
+/* 下のカートに追加ボタン */
+.item-detail__cart-btn {
+  margin-top: 30px;
+  width: 100%;
+  padding: 14px;
+  background-color: #333;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.item-detail__cart-btn:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
 }
 
 /* ---------- About / Favorites / Cart（雛形） ---------- */
