@@ -61,21 +61,15 @@ export default function ItemDetail({ favorites, cart }) {
     return (
       <div className="item-detail item-detail--notfound">
         <p>アイテムが見つかりません。</p>
-        <Link to="/" className="item-detail__back">
-          ← 一覧へ戻る
-        </Link>
       </div>
     );
   }
 
   return (
     <div className="item-detail">
-      <Link to="/" className="item-detail__back">
-        ← 一覧へ戻る
-      </Link>
-      <div className="item-detail__image">
+      <div className={`item-detail__image${item.status === 'soldout' ? ' item-detail__image--soldout' : ''}`}>
         <img src={item.image} alt={item.name} />
-        {item.status === 'soldout' && <span className="item-detail__badge">soldout</span>}
+        {item.status === 'soldout' && <span className="item-detail__soldout">SOLD OUT</span>}
       </div>
       <div className="item-detail__body">
         <p className="item-detail__category">{item.category}</p>

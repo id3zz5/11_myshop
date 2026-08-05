@@ -29,7 +29,10 @@ export default function Home({ favorites, cart }) {
 
   return (
     <div className="home">
-      <h2 className="home__title">item</h2>
+      <div className="page-title-block">
+        <h2 className="home__title">products</h2>
+        <p className="page-title-ja">商品一覧</p>
+      </div>
       <ul className="home__list">
         {visibleItems.map((item) => (
           <li key={item.id}>

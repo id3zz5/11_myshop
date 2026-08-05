@@ -7,6 +7,10 @@ import { db } from "../firebase.js";
 export default function Cart({ cart }) {
   const [items, setItems] = useState([]);
 
+  const handleQuantityChange = (id, nextQuantity) => {
+    cart.update(id, Math.max(1, nextQuantity));
+  };
+
   // src/pages/Cart.jsx
   useEffect(() => {
     getDocs(collection(db, "items")).then((snapshot) => {
@@ -29,7 +33,10 @@ export default function Cart({ cart }) {
   if (cart.entries.length === 0) {
     return (
       <div className="page-placeholder">
-        <h2>cart</h2>
+        <div className="page-title-block">
+          <h2>cart</h2>
+          <p className="page-title-ja">カート</p>
+        </div>
         <p>
           カートは空です。<Link to="/">一覧へ戻る</Link>
         </p>
@@ -39,22 +46,44 @@ export default function Cart({ cart }) {
 
   return (
     <section className="cart">
-      <h2>カート</h2>
+      <div className="page-title-block">
+        <h2>cart</h2>
+        <p className="page-title-ja">カート</p>
+      </div>
       <ul className="cart-list">
         {rows.map((row) => (
           <li key={row.id} className="cart-row">
-            <img src={row.image} alt={row.name} />
-            <div className="cart-row__info">
-              <p>{row.name}</p>
-              <p>¥{row.price.toLocaleString()}</p>
+            <div className="cart-row__imageWrap">
+              <img className="cart-row__image" src={row.image} alt={row.name} />
             </div>
-            <div className="cart-row__quantity">
-              <button type="button" onClick={() => cart.update(row.id, row.quantity - 1)}>−</button>
-              <span>{row.quantity}</span>
-              <button type="button" onClick={() => cart.update(row.id, row.quantity + 1)}>＋</button>
+            <div className="cart-row__content">
+              <div className="cart-row__header">
+                <p className="cart-row__name">{row.name}</p>
+                <p className="cart-row__subtotal">¥{(row.price * row.quantity).toLocaleString()}</p>
+              </div>
+              <p className="cart-row__price">¥{row.price.toLocaleString()}</p>
+              <div className="cart-row__actions">
+                <div className="cart-row__quantity">
+                  <button
+                    type="button"
+                    onClick={() => handleQuantityChange(row.id, row.quantity - 1)}
+                    aria-label="数量を減らす"
+                    disabled={row.quantity <= 1}
+                  >
+                    −
+                  </button>
+                  <span>{row.quantity}</span>
+                  <button
+                    type="button"
+                    onClick={() => handleQuantityChange(row.id, row.quantity + 1)}
+                    aria-label="数量を増やす"
+                  >
+                    ＋
+                  </button>
+                </div>
+                <button className="cart-row__remove" type="button" onClick={() => cart.remove(row.id)}>削除</button>
+              </div>
             </div>
-            <p className="cart-row__subtotal">¥{(row.price * row.quantity).toLocaleString()}</p>
-            <button type="button" onClick={() => cart.remove(row.id)}>削除</button>
           </li>
         ))}
       </ul>

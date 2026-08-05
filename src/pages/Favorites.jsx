@@ -21,7 +21,10 @@ export default function Favorites({ favorites, cart }) {
   if (favItems.length === 0) {
     return (
       <div className="page-placeholder">
-        <h2>favorites</h2>
+        <div className="page-title-block">
+          <h2>favorites</h2>
+          <p className="page-title-ja">お気に入り</p>
+        </div>
         <p>お気に入りはまだありません。</p>
       </div>
     );
@@ -29,7 +32,10 @@ export default function Favorites({ favorites, cart }) {
 
   return (
     <div className="home">
-      <h2 className="home__title">favorites</h2>
+      <div className="page-title-block">
+        <h2 className="home__title">favorites</h2>
+        <p className="page-title-ja">お気に入り</p>
+      </div>
       <ul className="home__list">
         {favItems.map((item) => (
           <li key={item.id}>

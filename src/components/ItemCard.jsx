@@ -11,41 +11,34 @@ export default function ItemCard({ item, favorites, cart }) {
     }
   };
 
-  // src/components/ItemCard.jsx に追加
   const handleAddToCart = (e) => {
     e.preventDefault();
     cart.add(item.id);
   };
 
+  // statusが"soldout"、または isSoldOutがtrue、または 在庫(stock)が0 の場合にSOLD OUTとする
+  const isSoldOut =
+    item.status === "soldout" ||
+    item.status === "soldOut" ||
+    item.isSoldOut === true ||
+    item.stock === 0;
 
   return (
     <Link to={`/items/${item.id}`} className="item-card">
-      <div className="item-card__image">
+      <div
+        className={
+          isSoldOut
+            ? "item-card__image item-card__image--soldout"
+            : "item-card__image"
+        }
+      >
         <img src={item.image} alt={item.name} />
-        {item.status === "soldout" && (
-          <span className="item-card__badge">soldout</span>
-        )}
+        {isSoldOut && <span className="item-card__soldout">SOLD OUT</span>}
       </div>
       <h3 className="item-card__name">{item.name}</h3>
-      <p className="item-card__price">¥{item.price.toLocaleString()}</p>
-      {/* <button
-        type="button"
-        className={
-          favorites.has(item.id) ? "item-card__fav is-active" : "item-card__fav"
-        }
-        onClick={handleFavorite}
-      >
-        ♡
-      </button>
-      <button
-        type="button"
-        className="item-card__cart"
-        onClick={handleAddToCart}
-        disabled={item.status === "soldout"}
-      >
-        カートに入れる
-      </button> */}
-
+      <p className="item-card__price">
+        ¥{item.price ? item.price.toLocaleString() : 0}
+      </p>
     </Link>
   );
 }

@@ -2,63 +2,75 @@
   "items": [
     {
       "id": "001",
-      "name": "MacBook Air M3",
-      "image": "/images/item-01.png",
-      "price": 7700,
-      "category": "device",
-      "description": "お出かけするときに持ち運んでるカメラ。小さくてかわいい。",
+      "name": "結コーン指輪",
+      "image": "/images/item-01.jpg",
+      "price": 300,
+      "category": "toy",
+      "description": "コーン姻届け付き",
       "status": "onsale",
       "code": "MS-001",
-      "color": "gray",
-      "size": "58mm✕24.5mm"
+      "color": "yellow",
+      "size": "指にはめるとゆとりがあるくらい"
     },
     {
       "id": "002",
-      "name": "無印良品のマグカップ",
-      "image": "/images/item-dammy.webp",
-      "price": 590,
-      "category": "キッチン",
-      "description": "コーヒーもスープもこれ一つ。",
+      "name": "あつまれどうぶつの森のビンゴカード",
+      "image": "/images/item-02.jpg",
+      "price": 200,
+      "category": "old",
+      "description": "水族館とのコラボの時のもの。良い思い出。",
       "status": "soldout",
       "code": "MS-002",
-      "color": "白",
-      "size": "約330ml"
+      "color": "rainbow",
+      "size": "みたまんま"
     },
     {
       "id": "003",
-      "name": "お気に入りのスニーカー",
-      "image": "/images/item-dammy.webp",
-      "price": 12800,
-      "category": "ファッション",
-      "description": "通学からちょっとしたお出かけまで。",
+      "name": "いつぞやのケーキとお皿とフォーク",
+      "image": "/images/item-03.jpg",
+      "price": 3600,
+      "category": "food",
+      "description": "お皿とフォークはあります。",
       "status": "onsale",
       "code": "MS-003",
-      "color": "ホワイト",
-      "size": "26.5cm"
+      "color": "white",
+      "size": "普通のサイズ"
     },
     {
       "id": "004",
-      "name": "文庫本セット",
-      "image": "/images/item-dammy.webp",
-      "price": 2400,
-      "category": "本",
-      "description": "去年読んで良かった本たち。",
+      "name": "おでんくんと誰か",
+      "image": "/images/item-04.jpg",
+      "price": 800,
+      "category": "toy",
+      "description": "おでんくんの隣は誰かわからない。",
       "status": "onsale",
       "code": "MS-004",
-      "color": "カバー各色",
-      "size": "文庫判"
+      "color": "rainbow",
+      "size": "2cm"
     },
     {
       "id": "005",
-      "name": "コーヒードリッパー",
-      "image": "/images/item-dammy.webp",
-      "price": 1800,
-      "category": "キッチン",
-      "description": "朝のルーティンに欠かせない道具。",
+      "name": "KAZITTE",
+      "image": "/images/item-05.jpg",
+      "price": 280,
+      "category": "food",
+      "description": "おすすめされて食べたけど、美味しかった。",
       "status": "onsale",
       "code": "MS-005",
-      "color": "クリア",
-      "size": "1〜2杯用"
+      "color": "purple",
+      "size": "一口サイズ"
+    },
+    {
+      "id": "006",
+      "name": "定食屋さんのショップカードとシール",
+      "image": "/images/item-06.jpg",
+      "price": 400,
+      "category": "paper",
+      "description": "おすすめの定食屋さんの布教物。",
+      "status": "soldout",
+      "code": "MS-005",
+      "color": "yellow",
+      "size": "スマホの裏に入れれるくらい"
     }
   ]
 }
